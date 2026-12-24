@@ -167,6 +167,20 @@ LanguagePlatformTest >> testNewProcessNamedEvaluatingAt [
 ]
 
 { #category : 'tests' }
+LanguagePlatformTest >> testNumberOfArgumentsOf [
+
+	| platform |
+
+	platform := LanguagePlatform current.
+	self
+		assert: ( platform numberOfArgumentsOf: #yourself ) equals: 0;
+		assert: ( platform numberOfArgumentsOf: #to: ) equals: 1;
+		assert: ( platform numberOfArgumentsOf: #+ ) equals: 1;
+		assert: ( platform numberOfArgumentsOf: #from:to: ) equals: 2;
+		assert: ( platform numberOfArgumentsOf: #from:to:by: ) equals: 3
+]
+
+{ #category : 'tests' }
 LanguagePlatformTest >> testOSEnvironment [
 
 	| os variableName isAbsent |

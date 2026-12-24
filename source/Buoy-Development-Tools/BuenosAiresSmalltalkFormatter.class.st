@@ -18,7 +18,7 @@ BuenosAiresSmalltalkFormatter class >> initialize [
   self initializeKeywordMessageSettings.
   self initializeNewLineSettings.
   self initializeCascadeSettings.
-  RBProgramNode formatterClass: self
+  OCProgramNode formatterClass: self
 ]
 
 { #category : 'class initialization' }

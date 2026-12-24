@@ -63,6 +63,12 @@ PharoPlatform >> newProcessNamed: processName evaluating: block at: priority [
       yourself
 ]
 
+{ #category : 'reflection' }
+PharoPlatform >> numberOfArgumentsOf: aSymbol [
+
+	^ aSymbol numArgs
+]
+
 { #category : 'accessing' }
 PharoPlatform >> os [
 
