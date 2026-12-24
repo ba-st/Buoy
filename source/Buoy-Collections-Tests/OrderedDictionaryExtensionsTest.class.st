@@ -28,7 +28,7 @@ OrderedDictionaryExtensionsTest >> assertDictionary: aFirstDictionary doesNotEqu
 
 { #category : 'assertions' }
 OrderedDictionaryExtensionsTest >> assertDictionary: aFirstDictionary equals: aSecondDictionary [
-	"Test reflixive and symmetric equality."
+	"Test reflexive and symmetric equality."
 
 	self
 		assert: aFirstDictionary equals: aFirstDictionary;
@@ -610,35 +610,23 @@ OrderedDictionaryExtensionsTest >> testDo [
 
 { #category : 'tests - comparing' }
 OrderedDictionaryExtensionsTest >> testEquals [
+
 	| dictionaryOne dictionaryTwo |
 
 	dictionaryOne := self emptyDictionary.
 	dictionaryTwo := self emptyDictionary.
-	self
-		assertDictionary: dictionaryOne
-		equals: dictionaryTwo.
+	self assertDictionary: dictionaryOne equals: dictionaryTwo.
 
-	"For equality, order will not matter"
+	"For equality, order does matter since Pharo 14"
 	self orderedAssociations
-		with: self orderedAssociations reversed
-		do: [:firstAssociation :secondAssociation |
-			dictionaryOne add: firstAssociation.
-			dictionaryTwo add: secondAssociation.
-			self
-				assertDictionary: dictionaryOne
-				doesNotEqual: self emptyDictionary.
-			self
-				assertDictionary: dictionaryTwo
-				doesNotEqual: self emptyDictionary.
-			dictionaryOne size < self orderedAssociations size
-				ifTrue: [
-					self
-						assertDictionary: dictionaryOne
-						doesNotEqual: dictionaryTwo]].
-
-	self
-		assertDictionary: dictionaryOne
-		equals: dictionaryTwo
+		with: self orderedAssociations
+		do: [ :firstAssociation :secondAssociation |
+				dictionaryOne add: firstAssociation.
+				dictionaryTwo add: secondAssociation.
+				self assertDictionary: dictionaryOne doesNotEqual: self emptyDictionary.
+				self assertDictionary: dictionaryTwo doesNotEqual: self emptyDictionary.
+				self assertDictionary: dictionaryOne equals: dictionaryTwo
+			]
 ]
 
 { #category : 'tests - comparing' }
