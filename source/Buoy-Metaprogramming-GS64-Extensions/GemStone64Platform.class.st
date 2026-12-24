@@ -86,6 +86,12 @@ GemStone64Platform >> messageDigest: string [
   ^ string sha256SumBytes
 ]
 
+{ #category : 'reflection' }
+PharoPlatform >> numberOfArgumentsOf: aSymbol [
+
+	^ aSymbol argumentCount
+]
+
 { #category : 'accessing' }
 GemStone64Platform >> os [
 
