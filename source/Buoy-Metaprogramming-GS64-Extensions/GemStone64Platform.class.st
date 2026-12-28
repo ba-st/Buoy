@@ -87,7 +87,7 @@ GemStone64Platform >> messageDigest: string [
 ]
 
 { #category : 'reflection' }
-PharoPlatform >> numberOfArgumentsOf: aSymbol [
+GemStone64Platform >> numberOfArgumentsOf: aSymbol [
 
 	^ aSymbol argumentCount
 ]
