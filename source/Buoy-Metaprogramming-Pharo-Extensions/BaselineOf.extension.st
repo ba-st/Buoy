@@ -11,10 +11,10 @@ BaselineOf >> withSourceDirectoryReferenceDo: aBlock [
                    detect: [ :repository | repository includesPackageNamed: self class name ]
                    ifFound: [ :repository | repository project sourceDirectoryReference ]
                    ifNone: [
-                       | repositoriesSpec repositorySpec |
-                       repositoriesSpec := self project projectPackage repositories.
-                       repositorySpec := repositoriesSpec detect: [ :spec | true ].
-                       ( repositorySpec description withoutPrefix: 'tonel://' ) asFileReference
+                       | repository |
+                       repository := self class package mcWorkingCopy repositoryGroup repositories
+                                       detect: [ :each | each description beginsWith: 'tonel://' ].
+                       ( repository description withoutPrefix: 'tonel://' ) asFileReference
                      ].
       aBlock value: sources
     ]
