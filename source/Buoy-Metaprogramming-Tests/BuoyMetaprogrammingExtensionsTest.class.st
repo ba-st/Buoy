@@ -62,3 +62,14 @@ BuoyMetaprogrammingExtensionsTest >> testIsNotNil [
 		assert: self isNotNil;
 		deny: nil isNotNil
 ]
+
+{ #category : 'tests' }
+BuoyMetaprogrammingExtensionsTest >> testWithSourceDirectoryReferenceDo [
+
+  self runOnlyInPharo: [
+      | baselineClass sourceDirectory |
+      baselineClass := self class environment at: #BaselineOfBuoy.
+      baselineClass new withSourceDirectoryReferenceDo: [ :reference | sourceDirectory := reference ].
+      self assert: ( sourceDirectory / 'BaselineOfBuoy' ) exists
+    ]
+]
