@@ -1,6 +1,13 @@
 Extension { #name : 'Time' }
 
 { #category : '*Buoy-Chronology-GS64-Extensions' }
+Time class >> microsecondClockValue [
+  "Answer the number of microseconds since January 1st, 1901 at 00:00 UTC, as Pharo does"
+
+  ^ ( System _timeGmtFloat * 1000000 ) truncated + 2177452800000000
+]
+
+{ #category : '*Buoy-Chronology-GS64-Extensions' }
 Time class >> milliseconds: currentTime since: lastTime [
 	"Answer the elapsed time since last recorded in milliseconds.
 	Compensate for rollover."
