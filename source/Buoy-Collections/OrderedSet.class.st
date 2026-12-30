@@ -211,6 +211,13 @@ OrderedSet >> occurrencesOf: anObject [
 		  ifFalse: [ 0 ]
 ]
 
+{ #category : 'copying' }
+OrderedSet >> postCopy [
+
+  super postCopy.
+  collection := collection copy
+]
+
 { #category : 'enumerating' }
 OrderedSet >> reject: aBlock [
 

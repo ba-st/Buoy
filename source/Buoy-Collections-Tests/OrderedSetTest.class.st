@@ -313,6 +313,23 @@ OrderedSetTest >> testConcatenation [
 ]
 
 { #category : 'tests - copying' }
+OrderedSetTest >> testCopy [
+
+  | original copy |
+  original := self abcSet.
+
+  copy := original copy.
+  self assert: copy equals: original.
+
+  copy add: $d.
+  original remove: $a.
+
+  self
+    assert: copy hasTheSameElementsInTheSameOrderThat: 'abcd';
+    assert: original hasTheSameElementsInTheSameOrderThat: 'bc'
+]
+
+{ #category : 'tests - copying' }
 OrderedSetTest >> testCopyAfter [
 
 	| original copy |
@@ -1044,6 +1061,17 @@ OrderedSetTest >> testUnion [
 	self
 		assert: union size equals: 5;
 		assert: union equals: 'abcde' asOrderedSet
+]
+
+{ #category : 'tests - enumerating' }
+OrderedSetTest >> testUnionDoesNotChangeTheReceiver [
+
+  | set |
+  set := self abcSet.
+
+  set union: self cdeSet.
+
+  self assert: set equals: self abcSet
 ]
 
 { #category : 'tests - instance creation' }
